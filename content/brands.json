@@ -114,9 +114,13 @@
   "home": "Grenchen, Switzerland",
   "lines": [
    "Navitimer",
-   "Superocean",
    "Chronomat",
-   "Avenger"
+   "Superocean",
+   "Avenger",
+   "Top Time",
+   "Premier",
+   "Endurance Pro",
+   "AVI"
   ],
   "summary": "Chronograph specialists with deep roots in aviation.",
   "body": [
@@ -134,7 +138,25 @@
     "chronographs",
     "dive-watches"
    ]
-  }
+  },
+  "line_match": {
+   "AVI": [
+    "super avi",
+    "classic avi",
+    "aviator 8"
+   ]
+  },
+  "group_listings": true,
+  "see_also": [
+   "chronographs",
+   "dive-watches",
+   "mens-watches"
+  ],
+  "title_lines": [
+   "Navitimer",
+   "Chronomat",
+   "Superocean"
+  ]
  },
  {
   "slug": "tag-heuer",
@@ -150,7 +172,8 @@
    "Carrera",
    "Monaco",
    "Aquaracer",
-   "Formula 1"
+   "Formula 1",
+   "Link"
   ],
   "summary": "Motor-racing chronographs and one of the most accessible routes into Swiss luxury.",
   "body": [
@@ -168,7 +191,18 @@
     "chronographs",
     "dive-watches"
    ]
-  }
+  },
+  "group_listings": true,
+  "see_also": [
+   "chronographs",
+   "dive-watches",
+   "mens-watches"
+  ],
+  "title_lines": [
+   "Carrera",
+   "Monaco",
+   "Aquaracer"
+  ]
  },
  {
   "slug": "iwc",
@@ -202,7 +236,25 @@
     "chronographs",
     "mens-watches"
    ]
-  }
+  },
+  "line_match": {
+   "Pilot's Watches": [
+    "pilot",
+    "pilot's",
+    "big pilot's"
+   ]
+  },
+  "group_listings": true,
+  "see_also": [
+   "chronographs",
+   "dive-watches",
+   "mens-watches"
+  ],
+  "title_lines": [
+   "Pilot's Watches",
+   "Portugieser",
+   "Portofino"
+  ]
  },
  {
   "slug": "ball",
