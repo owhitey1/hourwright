@@ -571,7 +571,7 @@ def see_also_links(b):
 
 def listings_by_line(b, mine):
     """For brand guides with "group_listings": split listings into the guide's key collections, cheapest first.
-    A product goes to the longest line name it contains as a whole word; others go to a final "Other" group.
+    A product goes to the longest line name (or "line_match" term) it contains as a whole word; others go to a final "Other" group.
     Repeat feed rows for the same retailer, reference and price are shown once."""
     seen, uniq = set(), []
     for p in mine:
@@ -582,14 +582,21 @@ def listings_by_line(b, mine):
             uniq.append(p)
     groups = {l: [] for l in b["lines"]}
     other = []
-    by_len = sorted(b["lines"], key=len, reverse=True)
+    # Optional "line_match": {line: [extra name terms]} for lines whose listing names vary
+    # (e.g. "Aqua Terra" listed with or without "Seamaster"). The longest matching term wins.
+    terms = sorted(((t, l) for l in b["lines"] for t in [l] + b.get("line_match", {}).get(l, [])),
+                   key=lambda x: len(x[0]), reverse=True)
     for p in uniq:
-        line = next((l for l in by_len if re.search(r"\b" + re.escape(l.lower()) + r"\b", p["name"].lower())), None)
+        line = next((l for t, l in terms if re.search(r"\b" + re.escape(t.lower()) + r"\b", p["name"].lower())), None)
         (groups[line] if line else other).append(p)
     out = [(l, sorted(groups[l], key=lambda x: x["price"])) for l in b["lines"] if groups[l]]
     if other:
         out.append((f"Other {b['name']}", sorted(other, key=lambda x: x["price"])))
     return out
+
+
+# Case diameter in a listing name, e.g. "41mm", "38.5 mm", "44.25mm" (not the "25mm" inside "44.25mm").
+SIZE_RE = r"(?<![\d.])(\d{2}(?:\.\d{1,2})?)\s?mm\b"
 
 
 def model_count(products):
@@ -599,7 +606,7 @@ def model_count(products):
 
 def case_sizes(products):
     """Case diameters stated in the retailers' product names (for snippets; not a specification)."""
-    mm = [float(m.group(1)) for p in products for m in [re.search(r"(\d{2}(?:\.\d)?)\s?mm\b", p["name"])] if m]
+    mm = [float(m.group(1)) for p in products for m in [re.search(SIZE_RE, p["name"])] if m]
     return (min(mm), max(mm)) if mm else None
 
 
@@ -650,13 +657,16 @@ def build_brands():
             rets = sorted({p["retailer_name"] for p in shown})
             named = b.get("title_lines") or [l for l, _ in grouped if not l.startswith("Other ")]
             # Only quote a size range when most listing names state a size; otherwise the range would mislead.
-            sized = [p for p in shown if re.search(r"\d{2}(?:\.\d)?\s?mm\b", p["name"])]
+            sized = [p for p in shown if re.search(SIZE_RE, p["name"])]
             sizes = case_sizes(shown) if len(sized) * 2 >= len(shown) else None
             size_txt = (f", case sizes {sizes[0]:g}mm to {sizes[1]:g}mm" if sizes and sizes[0] != sizes[1] else "")
             models = model_count(shown)
             side = ", with prices side by side" if models < len(shown) and len(rets) > 1 else ""
             meta = (f"{b['name']} watches UK: {and_list(named)} from {low}",
-                    f"{models} new {b['name']} {and_list(named)} {'watch' if models == 1 else 'watches'} from {low} at {and_list(rets)}, "
+                    (f"{models} new {b['name']} {and_list(named)} {'watch' if models == 1 else 'watches'}"
+                     if set(l for l, _ in grouped) <= set(named) else
+                     f"{models} new {b['name']} {'watch' if models == 1 else 'watches'}, including {and_list(named)},")
+                    + f" from {low} at {and_list(rets)}, "
                     f"{'a UK authorised retailer' if len(rets) == 1 else 'UK authorised retailers'}{side}{size_txt}. "
                     f"Sorted by collection and price, checked daily; buy direct from the retailer.")
             jump = " · ".join(f'<a href="#line-{slug(l)}">{e(l)} ({model_count(ps)})</a>' for l, ps in grouped)
@@ -731,7 +741,7 @@ def related_watches(guide_slug):
 
 def listed_size(p):
     """Case diameter stated in the retailer's product name, or None (not a specification)."""
-    m = re.search(r"(\d{2}(?:\.\d)?)\s?mm\b", p["name"])
+    m = re.search(SIZE_RE, p["name"])
     return float(m.group(1)) if m else None
 
 

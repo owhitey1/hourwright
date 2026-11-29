@@ -8,16 +8,21 @@
   "founded": "1848",
   "home": "Biel/Bienne, Switzerland",
   "lines": [
+   "Speedmaster Moonwatch",
    "Speedmaster",
-   "Seamaster",
+   "Seamaster Diver 300M",
+   "Seamaster Aqua Terra",
+   "Seamaster Planet Ocean",
+   "Other Seamaster",
    "Constellation",
    "De Ville"
   ],
   "summary": "The Speedmaster and Seamaster maker, and the benchmark for anti-magnetic chronometers.",
   "body": [
-   "Omega traces its history to a workshop opened by Louis Brandt in 1848. Two families of watch define it for most buyers: the Speedmaster chronograph, worn on the Moon in 1969, and the Seamaster, which covers everything from dress pieces to professional dive watches.",
-   "Most current Omega movements use the Co-Axial escapement and carry Master Chronometer certification, which adds testing by the Swiss metrology institute METAS, including resistance to strong magnetic fields, on top of the standard chronometer test.",
-   "What to compare: case size within a line varies more than you might expect, and the same model is often offered on bracelet, leather and rubber at different prices. Check which you are being quoted for."
+   "Omega traces its history to a workshop opened by Louis Brandt in 1848. Two families of watch define it for most buyers: the Speedmaster chronograph, worn on the Moon in 1969, and the Seamaster, which covers everything from dress pieces to professional dive watches. The Constellation, with its integrated bracelet, and the dressier De Ville complete the range.",
+   "Within the Seamaster, three lines account for most of what our retailer lists. The Diver 300M, which Omega says was created in 1993, is the professional dive watch, water resistant to 300 metres. The Aqua Terra and the Planet Ocean are the other main Seamaster lines, while the heritage-styled Seamaster 300 and Railmaster are listed under other Seamaster models. In the Speedmaster range, the Moonwatch is listed separately from other Speedmaster chronographs.",
+   "Most current Omega movements use the Co-Axial escapement and carry Master Chronometer certification. Omega says these watches are tested twice: once to the standard chronometer test, then in eight further tests set by the Swiss Federal Institute of Metrology (METAS), including accuracy of 0 to +6 seconds a day and resistance to magnetic fields of 15,000 gauss.",
+   "What to compare: case size within a line varies more than you might expect, and the same model is often offered on bracelet, leather and rubber at different prices, so check which you are being quoted for. Our Omega listings come from Mappin & Webb, an authorised Omega retailer; confirm availability, warranty, delivery and returns with the retailer before you buy."
   ],
   "alternatives": {
    "brands": [
@@ -29,7 +34,43 @@
     "dive-watches",
     "chronographs"
    ]
-  }
+  },
+  "line_match": {
+   "Speedmaster Moonwatch": [
+    "moonwatch"
+   ],
+   "Speedmaster": [
+    "dark side of the moon",
+    "super racing"
+   ],
+   "Seamaster Diver 300M": [
+    "diver 300m",
+    "diver 300"
+   ],
+   "Seamaster Aqua Terra": [
+    "aqua terra",
+    "aquaterra"
+   ],
+   "Seamaster Planet Ocean": [
+    "planet ocean"
+   ],
+   "Other Seamaster": [
+    "seamaster"
+   ]
+  },
+  "title_lines": [
+   "Speedmaster",
+   "Seamaster",
+   "Constellation",
+   "De Ville"
+  ],
+  "group_listings": true,
+  "see_also": [
+   "dive-watches",
+   "chronographs",
+   "ladies-watches",
+   "gold-watches"
+  ]
  },
  {
   "slug": "cartier",
