@@ -4,9 +4,18 @@ order: 4
 ---
 Buying a watch online means judging fit from numbers. Three measurements tell you most of what you need.
 
-## Measure your wrist first
+## How to measure your wrist
 
-Wrap a strip of paper or a soft tape around your wrist just above the wrist bone, mark where it meets, and measure the length in millimetres. Then measure the flat width across the top of your wrist. That width is the figure that limits how large a watch can be.
+To help determine the correct watch strap or bracelet size:
+
+1. Wrap a flexible measuring tape around your wrist where you would normally wear your watch.
+2. Keep the tape comfortably snug without pulling it tight.
+3. Record your wrist circumference in centimetres or millimetres.
+4. If you don't have a flexible measuring tape, use a piece of string and measure it against a ruler.
+
+Compare your measurement with the manufacturer's or retailer's sizing guidance before purchasing.
+
+Strap lengths, bracelet adjustment ranges and watch case dimensions vary between models. If you are unsure, contact the retailer for advice before ordering.
 
 ## Case diameter
 
@@ -16,7 +25,7 @@ A watch with a wide bezel and small dial looks smaller than its diameter suggest
 
 ## Lug-to-lug
 
-This is the distance from the tip of the top lugs to the tip of the bottom lugs, and it is the measurement that decides fit. If the lugs overhang the flat of your wrist, the watch is too big for you, whatever the diameter says.
+This is the distance from the tip of the top lugs to the tip of the bottom lugs, and it is often a better guide to how a watch wears than the diameter. If the lugs overhang the flat of your wrist, the watch is likely to look and feel too big, whatever the diameter says. No single measurement guarantees a comfortable fit.
 
 Not every retailer lists lug-to-lug. Where it is missing, the brand's own site or the watch's manual often has it.
 
