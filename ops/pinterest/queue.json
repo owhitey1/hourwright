@@ -7,7 +7,7 @@
     "Watch gift ideas": "230739249598077527",
     "Watches by budget": "230739249598080223",
     "Watch buying guides": "230739249598080902",
-    "Dive watches": "230739249598084515"
+    "Dive watches": "230739249598084515", "Chronographs": "230739249598092018"
   },
   "board_descriptions": {
     "Watch gift ideas": "Luxury watch gift ideas from UK authorised retailers, with plain advice on size, style and movement. From Hourwright (hourwright.co.uk).",
@@ -54,7 +54,7 @@
      "description": "Two Swiss dive watches around £2,000 compared on size, movement, power reserve, bracelet and warranty, from each maker's own specifications.",
      "alt_text": "Graphic: HydroConquest vs Aquis Date. Size, movement, power reserve and warranty compared, from each maker's own specifications. Hourwright.",
      "link": "https://hourwright.co.uk/journal/longines-hydroconquest-vs-oris-aquis-date.html?utm_source=pinterest&utm_medium=social&utm_campaign=hydroconquest-vs-aquis"},
-    {"id": "chronographs-uk", "image": "chronographs-uk.png", "board": "Chronographs", "status": "queued",
+    {"id": "chronographs-uk", "image": "chronographs-uk.png", "board": "Chronographs", "status": "published", "published": "2026-12-04", "pin_id": "230739180906075645", "note": "Published manually 4 Dec 2026 as a single test after the 27 Nov refusal of the hydroconquest-vs-aquis link: accepted, so the domain is not blocked.",
      "title": "Luxury chronographs: UK prices compared",
      "description": "Mechanical and quartz chronograph watches from UK authorised retailers, compared side by side with each retailer's own price.",
      "alt_text": "Graphic: Luxury chronographs. Mechanical and quartz chronographs from UK authorised retailers, compared side by side. Hourwright.",
