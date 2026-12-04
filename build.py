@@ -20,6 +20,8 @@ ROOT = Path(__file__).resolve().parent
 DIST = Path(os.environ.get("HW_DIST") or ROOT / "dist")
 CFG = json.loads((ROOT / "config.json").read_text())
 BRANDS = json.loads((ROOT / "content" / "brands.json").read_text())
+_bo = ROOT / "content" / "brand_options.json"
+BRAND_OPTIONS = json.loads(_bo.read_text()) if _bo.exists() else {}  # per-slug page options, incl. generated brands
 DATA = json.loads(Path(os.environ.get("HW_DATA") or ROOT / "data" / "products.json").read_text())
 PRODUCTS = DATA.get("products", [])
 COLLECTIONS = json.loads((ROOT / "content" / "collections.json").read_text())
@@ -685,6 +687,22 @@ def build_brands():
                        f'diameter and lug-to-lug. Tick Compare on up to three watches to see them <a href="../compare/index.html">side by side</a>.'
                        + see_also_links(b) + '</p>'
                        + sections + checked_note())
+        opts = {**BRAND_OPTIONS.get(b["slug"], {}), **{k: v for k, v in b.items() if k == "audience_groups"}}
+        if opts.get("audience_groups") and mine:
+            # Women's / men's sections for brands whose searches ask for them (e.g. "baume and mercier ladies watches").
+            # Groups follow how the retailer names each listing; shown only with 3+ listings in the first group.
+            aud = metal_groups(opts, mine, key="audience_groups", other="Not stated as men's or women's in the listing")
+            first = aud[0] if aud else None
+            if first and first[0] == slug(opts["audience_groups"][0][0]) and len(first[2]) >= 3:
+                jump = " · ".join(f'<a href="#for-{g}">{e(label)} ({len(ps)})</a>' for g, label, ps in aud)
+                listing = (f'<p><strong>Jump to:</strong> {jump}.</p>' + "".join(
+                    f'<h2 id="for-{g}">{e(label)} <span class="meta">({len(ps)} from {gbp(ps[0]["price"])})</span></h2>' + grid(ps, "../")
+                    for g, label, ps in aud))
+                if meta:
+                    lo_all = min(p["price"] for p in mine)
+                    suffix = f", ladies' from {gbp(first[2][0]['price'])}" if first[2][0]["price"] > lo_all else ", including ladies' models"
+                    meta = (f"{meta[0]}{suffix}",
+                            meta[1].replace(". Prices checked daily", f", including {len(first[2])} ladies' models. Prices checked daily", 1))
         if b.get("generated"):
             n = model_count(mine)
             body = f"""<section><div class="wrap">
