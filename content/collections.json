@@ -21,6 +21,7 @@
    "metal_groups": [["Yellow gold", "yellow gold"], ["Rose, red and pink gold", "rose gold|red gold|pink gold|sedna gold|\\b5N\\b"], ["White gold", "white gold"], ["Platinum", "platinum"]],
    "guide": "the-real-cost-of-owning-a-luxury-watch"},
   {"slug": "diamond-watches", "title": "Diamond watches", "pattern": "diamond",
+   "audience_groups": [["Women's diamond watches", "\\b(ladies|lady|women'?s|womens)\\b"], ["Men's diamond watches", "\\b(mens|men'?s|gents?)\\b"]],
    "intro": "Watches set with diamonds on the dial, bezel or case. The retailer's listing gives the details of the setting where it is supplied.",
    "guide": "how-to-buy-a-luxury-watch-in-the-uk"},
   {"slug": "limited-editions", "title": "Limited-edition watches", "pattern": "limited edition",

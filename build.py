@@ -696,6 +696,20 @@ def build_brands():
                  meta[1] if meta else f"New {b['name']} watches from UK authorised retailers, with current retailer prices.",
                  body, crumbs=[("brands/index.html", "Brands"), ("", b["name"])])
             continue
+        if b.get("gold_section") and mine:
+            # Brand-in-gold section, using the gold collection's own matching rules (18k/platinum, plating excluded),
+            # for brands whose searches ask for it (e.g. "chopard gold watches"). Shown only with 3+ live listings.
+            gold_c = next((c for c in COLLECTIONS if c["slug"] == "gold-watches"), None)
+            golds = sorted((p for p in mine if gold_c and in_collection(p, gold_c)), key=lambda p: p["price"])
+            if len(golds) >= 3:
+                listing = (f'<h2 id="gold">{e(b["name"])} gold watches <span class="meta">({len(golds)} from {gbp(golds[0]["price"])})</span></h2>'
+                           f'<p>18-carat gold and platinum {e(b["name"])} watches as named in the retailer\'s listing; gold-plated '
+                           f'pieces are left out. Many are two-tone, so check the case and bracelet on the product page. See all '
+                           f'<a href="../watches/gold-watches.html">18k gold watches</a> across brands.</p>'
+                           + grid(golds, "../") + listing)
+                if meta:
+                    meta = (f"{meta[0]}, gold from {gbp(golds[0]['price'])}",
+                            meta[1].replace(". Prices checked daily", f", including {len(golds)} in 18k gold. Prices checked daily", 1))
         paras = "".join(f"<p>{e(x)}</p>" for x in b["body"])
         lines = "".join(f"<li>{e(x)}</li>" for x in b["lines"])
         body = f"""<section><div class="wrap">
@@ -766,10 +780,10 @@ def size_groups(c, items):
     return out
 
 
-def metal_groups(c, items):
+def metal_groups(c, items, key="metal_groups", other="Metal colour not stated in the listing"):
     """For collections with "metal_groups" ([label, name_regex], ...): split listings by the first metal named in the
     retailer's listing name, cheapest first; names matching no group go last. Returns [(anchor, label, products)] or None."""
-    spec = c.get("metal_groups")
+    spec = c.get(key)
     if not spec:
         return None
     out, left = [], list(items)
@@ -779,7 +793,7 @@ def metal_groups(c, items):
         if ps:
             out.append((slug(label), label, sorted(ps, key=lambda x: x["price"])))
     if left:
-        out.append(("other", "Metal colour not stated in the listing", sorted(left, key=lambda x: x["price"])))
+        out.append(("other", other, sorted(left, key=lambda x: x["price"])))
     return out
 
 
@@ -831,6 +845,23 @@ def build_collections():
             listing = "".join(
                 f'<h2 id="metal-{g}">{e(label)} <span class="meta">({len(ps)} from {gbp(ps[0]["price"])})</span></h2>' + grid(ps, "../")
                 for g, label, ps in metals)
+        aud = metal_groups(c, items, key="audience_groups", other="Not stated as men's or women's in the listing")
+        if aud:
+            counts = {g: len(ps) for g, _, ps in aud}
+            rets = sorted({p["retailer_name"] for p in items})
+            brands = [b for b, _ in Counter(brand_for(p)["name"] for p in items).most_common(4)]
+            w, m = counts.get(slug(c["audience_groups"][0][0]), 0), counts.get(slug(c["audience_groups"][1][0]), 0)
+            who = "women's" + (" and men's" if m >= 3 else "")
+            title = f"{c['title']} UK: {who} diamond-set watches from {gbp(lo)}"
+            desc = (f"{len(items)} new diamond-set watches ({w} women's" + (f", {m} men's" if m else "") + f") from {and_list(brands)} "
+                    f"at {and_list(rets)}, cheapest first. Prices checked daily; buy direct from the retailer.")
+            jump = " · ".join(f'<a href="#for-{g}">{e(label)} ({len(ps)})</a>' for g, label, ps in aud)
+            size_nav = (f'<p><strong>Jump to:</strong> {jump}.</p>'
+                        f'<p>Groups follow how the retailer names each listing. Diamonds may be set on the dial, bezel or case; '
+                        f'the product page gives the retailer\'s details of the setting where supplied.</p>')
+            listing = "".join(
+                f'<h2 id="for-{g}">{e(label)} <span class="meta">({len(ps)} from {gbp(ps[0]["price"])})</span></h2>' + grid(ps, "../")
+                for g, label, ps in aud)
         body = f"""<section><div class="wrap">
 <h1>{e(c['title'])}</h1>
 <p class="lede">{e(c['intro'])}</p>
@@ -1207,6 +1238,38 @@ def article_url(a):
     return f"journal/{a['slug']}.html"
 
 
+def article_quick_buy(a, r, limit=2):
+    """Compact 'price at a glance' strip near the top of an article, so readers
+    (especially on mobile) reach the retailer without scrolling the whole piece.
+    Same live feed data and the same suppression rules as editorial_card:
+    nothing shown for watches that are gone, out of stock or above the ceiling."""
+    ok = []
+    for pid in a.get("products") or []:
+        p = CATALOGUE.get(pid)
+        if not p or p.get("in_stock") is False:
+            continue
+        if a.get("price_ceiling") and p["price"] > a["price_ceiling"]:
+            continue
+        ok.append(p)
+    picked, brands = [], set()
+    for p in ok:  # one per brand first (so a comparison shows both watches), then fill
+        if p["brand"] not in brands and len(picked) < limit:
+            picked.append(p); brands.add(p["brand"])
+    for p in ok:
+        if p not in picked and len(picked) < limit:
+            picked.append(p)
+    rows = []
+    for p in picked:
+        rows.append(f'<li><a href="{r}watches/{e(p["slug"])}.html">{e(p["brand"])} {e(p["name"])}</a> '
+                    f'<span class="meta">{gbp(p["price"])} at {e(p["retailer_name"])}</span> '
+                    f'<a class="btn small" href="{e(p["link"])}" rel="sponsored nofollow noopener" target="_blank" '
+                    f'data-aff="{e(p["retailer"])}" data-pid="{e(p["id"])}">View at {e(p["retailer_name"])}</a></li>')
+    if not rows:
+        return ""
+    return ('<aside class="quickbuy" aria-label="Prices at a glance"><p class="eyebrow">Price at a glance</p>'
+            '<ul class="plain">' + "".join(rows) + '</ul></aside>')
+
+
 def more_articles(a):
     """Related reading under an article: same type first, then newest."""
     others = sorted((x for x in ARTICLES if x is not a),
@@ -1238,6 +1301,7 @@ def build_journal():
 <p class="lede">{e(a['description'])}</p>
 <p class="meta">{dates} · By {e(a.get('author', SITE))}</p>
 <p class="note">{e(a['basis'])} Drafted with AI assistance and checked against the sources listed. Prices and stock below come from the retailer and update daily. We may earn a commission if you buy through these links; see our <a href="../affiliate-disclosure.html">affiliate disclosure</a>.</p>
+{article_quick_buy(a, r)}
 <div class="prose">{body_html}</div>
 {extra}
 {'<h2>Sources</h2><ul class="plain">' + sources + '</ul>' if sources else ''}

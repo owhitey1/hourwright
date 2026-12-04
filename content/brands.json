@@ -606,6 +606,7 @@
  },
  {
   "slug": "chopard",
+  "gold_section": true,
   "name": "Chopard",
   "aliases": [
    "chopard"
