@@ -66,10 +66,29 @@
     }
     return seg[0].replace(/[^a-z-]/g, "").slice(0, 20) || "other";
   }
+  /* Channel and content attribution without cookies or storage: campaign tags on the landing URL
+     (utm_source / utm_content) are carried on internal links for this visit only, and added to the
+     Awin link as clickref3 (channel) and clickref4 (content). A click with no clickref2 means this
+     script did not run (e.g. a crawler following the raw link): reported as suspected automated. */
+  var qs = new URLSearchParams(location.search), utm = [];
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) {
+    var v = (qs.get(k) || "").replace(/[^A-Za-z0-9._-]/g, "").slice(0, 40);
+    if (v) utm.push([k, v]);
+  });
+  function tag(k) { for (var i = 0; i < utm.length; i++) if (utm[i][0] === k) return utm[i][1]; return ""; }
+  if (utm.length) {
+    var carry = utm.map(function (p) { return p[0] + "=" + p[1]; }).join("&");
+    document.querySelectorAll("a[href]").forEach(function (l) {
+      if (l.hasAttribute("data-aff") || l.host !== location.host || l.search || /^(mailto|tel):/.test(l.href) ||
+          (l.pathname === location.pathname && l.hash)) return;
+      l.href = l.href.split("#")[0] + "?" + carry + (l.hash || "");
+    });
+  }
   document.addEventListener("click", function (ev) {
     var a = ev.target.closest && ev.target.closest("a[data-aff]");
     if (a && /^https:\/\/www\.awin1\.com\//.test(a.href) && a.href.indexOf("clickref2=") < 0) {
-      a.href += "&clickref2=" + pageType();
+      a.href += "&clickref2=" + pageType() + "&clickref3=" + (tag("utm_source") || "none") +
+                (tag("utm_content") ? "&clickref4=" + tag("utm_content") : "");
     }
     if (a && window.gtag) window.gtag("event", "affiliate_click", {
       retailer: a.dataset.aff, product_id: a.dataset.pid || "", page_path: location.pathname
