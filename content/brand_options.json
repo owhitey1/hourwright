@@ -4,5 +4,9 @@
       ["Ladies' Baume & Mercier watches", "\\b(ladies|lady|women'?s|womens)\\b"],
       ["Men's Baume & Mercier watches", "\\b(mens|men'?s|gents?)\\b"]
     ]
+  },
+  "grand-seiko": {
+    "alternatives": {"brands": ["nomos-glashutte", "glashutte-original", "longines", "oris"],
+                     "collections": ["under-3000", "3000-to-5000", "5000-to-10000"]}
   }
 }

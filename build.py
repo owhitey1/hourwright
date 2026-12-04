@@ -705,6 +705,10 @@ def build_brands():
                             meta[1].replace(". Prices checked daily", f", including {len(first[2])} ladies' models. Prices checked daily", 1))
         if b.get("generated"):
             n = model_count(mine)
+            if mine and opts.get("alternatives"):
+                # Comparable watches from other brands we list, after the brand's own listings (e.g. Grand Seiko,
+                # whose UK retailers' affiliate programmes exclude the brand). Editorial, not a replacement.
+                listing += alternatives_block({**b, "alternatives": opts["alternatives"]})
             body = f"""<section><div class="wrap">
 <p class="eyebrow">Brand</p><h1>{e(b['name'])}</h1>
 <p class="lede">{n} new {e(b['name'])} {'watch' if n == 1 else 'watches'} from {gbp(lows[b['slug']])} at UK authorised retailers, with each retailer's own price.</p>
