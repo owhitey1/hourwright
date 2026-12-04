@@ -157,7 +157,7 @@ def awin_section(today):
         by_page = {}
         for t in tx:
             refs = t.get("clickRefs") or {}
-            key = (f"{refs.get('clickRef') or 'untagged'}/{refs.get('clickRef2') or 'no-js'}"
+            key = (f"{refs.get('clickRef') or 'untagged'}/{refs.get('clickRef2') or 'untagged'}"
                    f"/{refs.get('clickRef3') or '-'}/{refs.get('clickRef4') or '-'}")
             by_page[key] = by_page.get(key, 0) + 1
         lines.append(f"- Transactions in the last 30 days: {len(tx)}" + (" by project/page/channel/content: " + ", ".join(f"{k} {v}" for k, v in sorted(by_page.items())) if tx else ""))

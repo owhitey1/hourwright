@@ -261,7 +261,7 @@ def page(path, title, desc, body, *, jsonld=None, noindex=False, crumbs=None, og
 <p class="fine">&copy; {TODAY.year} {operator or e(SITE)}. Brand and model names are trademarks of their owners and are used to identify products only. {e(SITE)} is independent and is not affiliated with or endorsed by any watch brand.</p>
 </div></footer>
 <div id="consent" class="consent" hidden role="dialog" aria-label="Analytics cookies">
-<p>We would like to use analytics cookies to see which pages are useful. They are off unless you accept. <a href="{r}cookies.html">Cookie details</a></p>
+<p>We would like to use analytics cookies, and tags on retailer links showing which page and campaign you came from, to see which pages are useful. Both are off unless you accept. <a href="{r}cookies.html">Cookie details</a></p>
 <div class="row"><button class="btn" type="button" id="consent-yes">Accept analytics</button><button class="btn ghost" type="button" id="consent-no">Reject</button></div>
 </div>
 <script src="{r}js/site.js" defer></script>
@@ -1144,7 +1144,7 @@ def build_static():
 <h2>Strictly necessary</h2>
 <p>We store your cookie choice and your comparison list in your browser's local storage. These stay on your device and are needed for the site to work as you expect.</p>
 <h2>Analytics (optional)</h2>
-<p>If you accept, Google Analytics sets cookies to measure which pages are used and which retailer links are followed. They are not set unless you accept.</p>
+<p>If you accept, Google Analytics sets cookies to measure which pages are used and which retailer links are followed. They are not set unless you accept.</p>\n<p>If you accept, we also add short tags to retailer links saying which kind of page and which campaign (for example a Pinterest or YouTube video) you came from, so we can see which content leads to purchases. The tags contain no personal information and are not added unless you accept.</p>
 <p><button class="btn ghost" type="button" id="consent-reset">Change my cookie choice</button></p>
 <h2>Retailer and affiliate cookies</h2>
 <p>When you follow a link to a retailer, the Awin affiliate network and the retailer may set cookies on their own sites so the retailer can attribute a sale to us. We do not control those cookies. See each retailer's cookie notice.</p>"""),
