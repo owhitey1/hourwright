@@ -7,7 +7,7 @@
     "Watch gift ideas": "230739249598077527",
     "Watches by budget": "230739249598080223",
     "Watch buying guides": "230739249598080902",
-    "Dive watches": "230739249598084515", "Chronographs": "230739249598092018"
+    "Dive watches": "230739249598084515", "Chronographs": "230739249598092018", "Watch brands": "230739249598092422"
   },
   "board_descriptions": {
     "Watch gift ideas": "Luxury watch gift ideas from UK authorised retailers, with plain advice on size, style and movement. From Hourwright (hourwright.co.uk).",
@@ -59,7 +59,7 @@
      "description": "Mechanical and quartz chronograph watches from UK authorised retailers, compared side by side with each retailer's own price.",
      "alt_text": "Graphic: Luxury chronographs. Mechanical and quartz chronographs from UK authorised retailers, compared side by side. Hourwright.",
      "link": "https://hourwright.co.uk/watches/chronographs.html?utm_source=pinterest&utm_medium=social&utm_campaign=chronographs-uk"},
-    {"id": "longines-brand", "image": "longines-brand.png", "board": "Watch brands", "status": "queued",
+    {"id": "longines-brand", "image": "longines-brand.png", "board": "Watch brands", "status": "published", "published": "2026-12-05", "pin_id": "230739180906083844",
      "title": "Longines watches, explained",
      "description": "Longines' key collections, from Master Collection to HydroConquest, with current prices from UK authorised retailers.",
      "alt_text": "Graphic: Longines, explained. The collections that matter, from Master Collection to HydroConquest, with UK retailer prices. Hourwright.",
