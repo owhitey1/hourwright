@@ -152,4 +152,4 @@ def test_daily_report_awin_section(monkeypatch):
     lines, problems = dr.awin_section(dt.date(2026, 11, 20))
     text = "\n".join(lines)
     assert "Goldsmiths joined" in text and "£85.50 commission pending" in text
-    assert "hourwright/journal 1" in text and not problems
+    assert "hourwright/journal/-/- 1" in text and not problems
