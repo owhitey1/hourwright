@@ -49,7 +49,7 @@
      "description": "New luxury dive watches from UK authorised retailers, with the retailer's own price beside each one.",
      "alt_text": "Graphic: Luxury dive watches. New dive watches from UK authorised retailers, with the retailer's own price beside each one. Hourwright.",
      "link": "https://hourwright.co.uk/watches/dive-watches.html?utm_source=pinterest&utm_medium=social&utm_campaign=dive-watches-uk"},
-    {"id": "hydroconquest-vs-aquis", "image": "hydroconquest-vs-aquis.png", "board": "Dive watches", "status": "held", "note": "2026-11-27: Pinterest refused CREATE_PIN (429, 'We blocked this link because it may lead to spam'). Nothing created. Not retried; other pins not attempted today in case the domain is flagged.",
+    {"id": "hydroconquest-vs-aquis", "image": "hydroconquest-vs-aquis.png", "board": "Dive watches", "status": "published", "published": "2026-12-04", "pin_id": "230739180906078787", "note": "2026-12-28: found already on Pinterest (pin 230739180906078787, created 4 Dec 2026), so marked published. Earlier: 2026-11-27: Pinterest refused CREATE_PIN (429, 'We blocked this link because it may lead to spam'). Nothing created. Not retried; other pins not attempted today in case the domain is flagged.",
      "title": "Longines HydroConquest vs Oris Aquis Date",
      "description": "Two Swiss dive watches around £2,000 compared on size, movement, power reserve, bracelet and warranty, from each maker's own specifications.",
      "alt_text": "Graphic: HydroConquest vs Aquis Date. Size, movement, power reserve and warranty compared, from each maker's own specifications. Hourwright.",
@@ -108,6 +108,11 @@
      "title": "Water resistance explained: what 30m, 100m and 300m mean",
      "description": "The depth on a watch dial is a laboratory pressure rating, not a diving depth. A plain-English guide to what 30m (3 bar), 50m, 100m (10 bar) and 200m to 300m ratings allow in practice, what ISO 6425 requires of a true dive watch, how screw-down crowns and gaskets keep water out, and why seals need periodic pressure testing.",
      "alt_text": "Graphic: Buying guide. Water resistance explained. What 30m, 100m and 300m ratings actually allow, and why depth figures are misleading. Hourwright.",
-     "link": "https://hourwright.co.uk/guides/water-resistance-explained.html?utm_source=pinterest&utm_medium=social&utm_campaign=water-resistance-explained"}
+     "link": "https://hourwright.co.uk/guides/water-resistance-explained.html?utm_source=pinterest&utm_medium=social&utm_campaign=water-resistance-explained"},
+    {"id": "baume-and-mercier-brand", "image": "baume-and-mercier-brand.png", "board": "Watch brands", "status": "queued",
+     "title": "Baume & Mercier watches: Riviera, Clifton, Hampton and Classima",
+     "description": "New Baume & Mercier watches at Mappin & Webb, a UK authorised retailer, with each retailer's own price checked daily. Men's and ladies' models from the Riviera, Clifton, Hampton, Classima and Petite Promesse collections, in case sizes from 31mm to 43mm, with automatic and quartz movements, sorted cheapest first.",
+     "alt_text": "Graphic: Brand guide. Baume & Mercier watches. New Baume & Mercier watches at a UK authorised retailer, including ladies' models, with prices checked daily. Hourwright.",
+     "link": "https://hourwright.co.uk/brands/baume-and-mercier.html?utm_source=pinterest&utm_medium=social&utm_campaign=baume-and-mercier-brand"}
   ]
 }
