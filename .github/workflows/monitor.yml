@@ -1,41 +1,10 @@
 name: Monitor live site
-on:
-  schedule:
-    - cron: "41 */6 * * *"   # every 6 hours
-  workflow_dispatch:
-    inputs:
-      alert_test:
-        type: boolean
-        default: false
-        description: "Fail on purpose to check that GitHub's failure email reaches the owner"
-permissions:
-  contents: read
+# Retired at the owner’s request, 28 December 2026. Prior version in Git history.
+on: workflow_dispatch
+permissions: {}
 jobs:
-  uptime:
+  retired:
+    if: ${{ false }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - name: Alert test (deliberate failure)
-        if: inputs.alert_test
-        run: |
-          echo "::error::ALERT TEST - deliberate failure to confirm the failure email reaches the owner. The site is fine."
-          exit 1
-      - name: Key pages load over HTTPS
-        run: |
-          set -e
-          for p in "" watches/index.html brands/index.html guides/index.html compare/index.html price-drops/index.html privacy.html affiliate-disclosure.html; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 20 "https://hourwright.co.uk/$p")
-            echo "$code  /$p"
-            test "$code" = "200"
-          done
-      - name: www and http redirect to the main address
-        run: |
-          curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' http://www.hourwright.co.uk/
-          curl -sL -o /dev/null -w '%{url_effective}\n' http://www.hourwright.co.uk/ | grep -q "hourwright.co.uk"
-      - name: Missing pages return 404
-        run: test "$(curl -s -o /dev/null -w '%{http_code}' https://hourwright.co.uk/no-such-page)" = "404"
-      - run: pip install -r requirements.txt
-      - name: Affiliate links well-formed and catalogue fresh (no links requested)
-        run: python3 scripts/check_affiliate_links.py
-      - name: Published articles still point at available watches
-        run: python3 scripts/editorial_check.py
+      - run: echo "Hourwright is closed."
